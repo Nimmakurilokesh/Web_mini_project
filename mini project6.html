@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderly – Travel & Tourism</title>
+<style>
+  :root{--sea:#0b4f6c;--sand:#f6efe4;--sun:#f4a259;--leaf:#2a9d8f;--ink:#1d2b36;--muted:#5f6f7a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,serif;background:var(--sand);color:var(--ink);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  header{position:sticky;top:0;background:rgba(11,79,108,.95);color:#fff;z-index:10}
+  nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+  .logo{font-size:1.5rem;font-weight:700}.logo span{color:var(--sun)}
+  nav ul{display:flex;gap:24px;list-style:none;font-family:system-ui,sans-serif}
+  nav ul a:hover{color:var(--sun)}
+  .hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:20px;
+    background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600') center/cover}
+  .hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1}
+  .hero p{max-width:580px;margin:16px auto 28px;font-family:system-ui,sans-serif;opacity:.9}
+  .search{display:flex;flex-wrap:wrap;gap:10px;background:#fff;padding:12px;border-radius:14px;max-width:700px;width:100%}
+  .search input,.search select{flex:1;min-width:150px;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:1rem}
+  .btn{background:var(--sun);color:var(--ink);border:none;padding:12px 26px;border-radius:8px;font-weight:700;cursor:pointer;font-size:1rem;font-family:system-ui,sans-serif;display:inline-block}
+  .btn:hover{filter:brightness(1.07)}
+  section{max-width:1100px;margin:auto;padding:70px 20px}
+  h2{font-size:2.2rem;margin-bottom:6px}.sub{color:var(--muted);margin-bottom:30px;font-family:system-ui,sans-serif}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.08);transition:transform .25s}
+  .card:hover{transform:translateY(-6px)}
+  .card img{width:100%;height:180px;object-fit:cover;display:block}
+  .card .body{padding:18px;font-family:system-ui,sans-serif}
+  .card h3{font-family:Georgia,serif;font-size:1.3rem}
+  .price{color:var(--leaf);font-weight:700;margin:6px 0 12px}
+  .packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .pkg{background:var(--sea);color:#fff;border-radius:16px;padding:30px;font-family:system-ui,sans-serif}
+  .pkg h3{font-family:Georgia,serif;font-size:1.5rem}
+  .pkg b{display:block;font-size:2rem;color:var(--sun);margin:10px 0}
+  .pkg ul{list-style:none;margin-bottom:20px}.pkg li::before{content:"✓ ";color:var(--sun)}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .review{background:#fff;padding:24px;border-radius:16px;border-left:5px solid var(--leaf)}
+  .review p{font-style:italic}.review span{display:block;margin-top:10px;color:var(--muted);font-family:system-ui,sans-serif}
+  form{background:#fff;padding:30px;border-radius:16px;display:grid;gap:14px;max-width:620px;font-family:system-ui,sans-serif}
+  label{font-weight:600;font-size:.9rem}
+  form input,form select,form textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:8px;font-size:1rem;margin-top:4px;font-family:inherit}
+  #msg{color:var(--leaf);font-weight:600}
+  footer{background:var(--ink);color:#cbd5dc;text-align:center;padding:30px 20px;font-family:system-ui,sans-serif}
+  @media(max-width:640px){nav ul{display:none}}
+</style>
+</head>
+<body>
+<header><nav>
+  <a href="#" class="logo">Wander<span>ly</span></a>
+  <ul><li><a href="#destinations">Destinations</a></li><li><a href="#packages">Packages</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book</a></li></ul>
+</nav></header>
+
+<div class="hero">
+  <h1>Discover the world,<br>one journey at a time.</h1>
+  <p>Handpicked destinations, affordable tour packages and unforgettable experiences.</p>
+  <div class="search">
+    <input id="q" placeholder="Where do you want to go?">
+    <button class="btn" onclick="filter()">Search</button>
+  </div>
+</div>
+
+<section id="destinations">
+  <h2>Popular Destinations</h2><p class="sub">Top places our travellers love.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="packages">
+  <h2>Tour Packages</h2><p class="sub">Choose a plan that fits your trip.</p>
+  <div class="packages">
+    <div class="pkg"><h3>Weekend Escape</h3><b>₹9,999</b><ul><li>2 nights hotel stay</li><li>Breakfast included</li><li>Local sightseeing</li></ul><a href="#book" class="btn">Book Now</a></div>
+    <div class="pkg"><h3>Family Holiday</h3><b>₹24,999</b><ul><li>5 nights stay</li><li>All meals</li><li>Guided tours & transfers</li></ul><a href="#book" class="btn">Book Now</a></div>
+    <div class="pkg"><h3>International Explorer</h3><b>₹79,999</b><ul><li>7 nights abroad</li><li>Flights included</li><li>Visa assistance</li></ul><a href="#book" class="btn">Book Now</a></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>What Travellers Say</h2><p class="sub">Real stories from happy explorers.</p>
+  <div class="reviews">
+    <div class="review"><p>"The Kerala trip was perfectly planned. Houseboat stay was magical!"</p><span>— Priya, Hyderabad</span></div>
+    <div class="review"><p>"Great prices and super helpful guides in Goa. Will book again."</p><span>— Rahul, Bengaluru</span></div>
+    <div class="review"><p>"Our Bali honeymoon was a dream. Everything was handled for us."</p><span>— Anjali & Kiran, Chennai</span></div>
+  </div>
+</section>
+
+<section id="book">
+  <h2>Book Your Trip</h2><p class="sub">Send us your details and we'll plan it for you.</p>
+  <form id="form">
+    <label>Full Name<input id="name" required></label>
+    <label>Email<input type="email" required></label>
+    <label>Phone<input type="tel" required></label>
+    <label>Destination<select id="dest" required></select></label>
+    <label>Travel Date<input type="date" required></label>
+    <label>Number of Travellers<input type="number" min="1" value="1" required></label>
+    <label>Special Requests<textarea rows="3"></textarea></label>
+    <button class="btn" type="submit">Submit Booking</button>
+    <p id="msg"></p>
+  </form>
+</section>
+
+<footer>
+  <p><b>Wanderly Travels</b> · hello@wanderly.com · +91 90000 12345</p>
+  <p>© 2026 Wanderly. All rights reserved.</p>
+</footer>
+
+<script>
+const places=[
+ {n:"Goa, India",p:"₹12,999",d:"Beaches, nightlife and Portuguese heritage.",i:"https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600"},
+ {n:"Kerala, India",p:"₹15,499",d:"Backwaters, houseboats and green hills.",i:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600"},
+ {n:"Manali, India",p:"₹10,999",d:"Snowy mountains and adventure sports.",i:"https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600"},
+ {n:"Jaipur, India",p:"₹8,999",d:"Forts, palaces and royal Rajasthani culture.",i:"https://images.unsplash.com/photo-1477587458883-47145ed94245?w=600"},
+ {n:"Bali, Indonesia",p:"₹54,999",d:"Temples, rice terraces and island life.",i:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600"},
+ {n:"Paris, France",p:"₹1,19,999",d:"The Eiffel Tower, art and cafés.",i:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600"}
+];
+const grid=document.getElementById('grid'),dest=document.getElementById('dest');
+function show(list){grid.innerHTML=list.length?list.map(x=>`
+ <div class="card"><img src="${x.i}" alt="${x.n}"><div class="body"><h3>${x.n}</h3><p>${x.d}</p>
+ <p class="price">From ${x.p}</p><a href="#book" class="btn" onclick="dest.value='${x.n}'">Book</a></div></div>`).join('')
+ :'<p>No destinations found.</p>'}
+function filter(){const q=document.getElementById('q').value.toLowerCase();show(places.filter(x=>x.n.toLowerCase().includes(q)));location.hash='destinations'}
+places.forEach(x=>dest.innerHTML+=`<option>${x.n}</option>`);
+show(places);
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+ document.getElementById('msg').textContent=`Thank you ${document.getElementById('name').value}! We'll contact you soon about your ${dest.value} trip.`;e.target.reset()};
+</script>
+</body>
+</html>
